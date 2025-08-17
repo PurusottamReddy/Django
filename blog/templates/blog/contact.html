@@ -1,0 +1,93 @@
+{% extends 'blog/base.html '%}
+
+{% block title %} Contact {% endblock %}
+
+{%block content %}
+ <h1> Enter Details</h1>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert">
+        {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="{{form.name.id_for_label}}">Name</label>
+        {{form.name}} 
+    </div>
+
+    <div class="form-group">
+        <label for="{{form.email.id_for_label}}">Email</label>
+        {{form.email}}
+        {% if form.email.errors %}
+        <div class="warn">{{form.email.errors}}</div>
+        {% endif %}
+
+    </div>
+
+      <div class="form-group">
+        <label for="{{form.subject.id_for_label}}">Subject</label>
+        {{form.subject}}
+        {% if form.subject.errors %}
+        <div class="warn">{{form.subject.errors}}</div>
+        {% endif %}
+
+    </div>
+
+      <div class="form-group">
+        <label for="{{form.message.id_for_label}}">message</label>
+        {{form.message}}
+        {% if form.message.errors %}
+        <div class="warn">{{form.message.errors}}</div>
+        {% endif %}
+
+    </div>
+
+      <div class="form-group">
+        <label for="{{form.mobile.id_for_label}}">mobile</label>
+        {{form.mobile}}
+        {% if form.mobile.errors %}
+        <div class="warn">{{form.mobile.errors}}</div>
+        {% endif %}
+
+    </div>
+
+    <button type="submit">Send details</button>
+
+</form>
+
+<style>
+    .warn{
+        color:red;
+       
+    }
+
+    .alert{
+        margin-top: 10px;
+        color:yellow;
+        background-color: black;
+        padding: 5px;
+        border: 1px solid grey;
+        width: 300px;
+    }
+
+    .form-group{
+        display: flex;
+        flex-direction: column;
+     
+        margin:20px;
+    }
+    button{
+        padding:10px;
+        background-color: rgb(133, 133, 239);
+        color:black;
+        margin:20px;
+    }
+    .form-control { width: 300px; padding: 8px; margin-top: 5px; }
+</style>
+
+{% endblock %}

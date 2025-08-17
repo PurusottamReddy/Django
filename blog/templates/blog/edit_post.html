@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Edit Post{% endblock %}
+
+{% block content %}
+<h2>Edit Post: {{ form.instance.title }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update</button>
+    <a href="{% url 'post_detail' form.instance.slug %}">Cancel</a>
+</form>
+{% endblock %}

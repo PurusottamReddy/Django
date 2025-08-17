@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>My Blogs</h1>
+
+        {% if user.is_authenticated %}
+            <p style="float:right; margin-top:-40px; margin-right:20px;">
+                Welcome, <strong>{{ user.username }}</strong>!
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+
+        {% if user.is_authenticated %}
+            <!-- Private links -->
+            <a href="{% url 'post_list' %}">Posts</a>
+            <a href="{% url 'create_post' %}">Create Post</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="#">Post Details</a>
+
+            <!-- Logout form -->
+            <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" style="background:none; border:none; cursor:pointer; color:blue;">
+                    Logout
+                </button>
+            </form>
+        {% else %}
+            <!-- Public links -->
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+    </nav>
+
+    <!-- Main content -->
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
