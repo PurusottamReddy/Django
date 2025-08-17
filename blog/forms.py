@@ -57,7 +57,7 @@ class ContactForm(forms.Form):
     mobile = forms.IntegerField(
          widget=forms.NumberInput(attrs={
         'class': 'form-control',
-        'placeholder': 'Enter your number'
+        'placeholder': 'Enter your number here'
     })
     )
 
